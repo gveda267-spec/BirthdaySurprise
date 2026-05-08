@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#020617;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* STEP LABEL */
+.step{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#111827;
+    padding:10px 25px;
+    border-radius:10px;
+    font-weight:bold;
+    color:#ff6db2;
+    z-index:10;
+}
+
+/* SECTION */
+.section{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* BACKGROUND */
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0.25;
+}
+
+/* CARD */
+.card{
+    width:420px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(0,0,0,0.45);
+    backdrop-filter:blur(10px);
+    text-align:center;
+    z-index:2;
+    box-shadow:0 0 30px rgba(255,0,150,0.3);
+}
+
+/* TITLE */
+.title{
+    font-size:55px;
+    color:#ffcc4d;
+    font-family:cursive;
+    margin-bottom:20px;
+}
+
+.sub{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    margin-top:20px;
+    font-size:18px;
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    margin-top:25px;
+    padding:16px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:20px;
+    background:linear-gradient(45deg,#ff4fd8,#8b5cf6);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* STEP 2 */
+.wish-section{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:100vh;
+    position:relative;
+}
+
+.wish-title{
+    font-size:70px;
+    color:#ffb6ff;
+    font-family:cursive;
+    text-shadow:0 0 20px hotpink;
+}
+
+.wish-text{
+    margin-top:20px;
+    font-size:28px;
+    width:80%;
+    line-height:1.6;
+}
+
+.best{
+    margin-top:20px;
+    font-size:40px;
+    color:#ffd166;
+    font-family:cursive;
+}
+
+/* BALLOONS */
+.balloon{
+    position:absolute;
+    font-size:80px;
+    animation:float 8s infinite linear;
+}
+
+.balloon:nth-child(1){
+    left:10%;
+    top:20%;
+}
+
+.balloon:nth-child(2){
+    right:10%;
+    top:15%;
+}
+
+.balloon:nth-child(3){
+    left:15%;
+    bottom:15%;
+}
+
+.balloon:nth-child(4){
+    right:15%;
+    bottom:20%;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* MEMORY SECTION */
+.memory-section{
+    display:none;
+    padding:50px 20px;
+    text-align:center;
+}
+
+.memory-title{
+    font-size:40px;
+    margin-bottom:40px;
+    color:#ff7ac6;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.photo-card{
+    background:#111827;
+    padding:15px;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.photo-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.music{
+    margin-top:15px;
+    color:#ff9ad5;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    font-size:28px;
+    color:#ff7ac6;
+    text-align:center;
+    padding-bottom:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<section class="section" id="step1">
+
+    <div class="step">STEP 1</div>
+
+    <img class="bg"
+    src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=2070&auto=format&fit=crop"/>
+
+    <div class="card">
+
+        <div class="sub">Welcome to Your</div>
+
+        <div class="title">
+            Birthday Surprise 🎁
+        </div>
+
+        <p>Please enter your name to continue ❤️</p>
+
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <button onclick="showWish()">
+            Let's Go →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- STEP 2 -->
+<section class="wish-section" id="step2">
+
+    <div class="step">STEP 2</div>
+
+    <div class="balloon">🎈</div>
+    <div class="balloon">🎉</div>
+    <div class="balloon">🎈</div>
+    <div class="balloon">🎊</div>
+
+    <div class="wish-title" id="wishName">
+        Happy Birthday ❤️
+    </div>
+
+    <div class="wish-text">
+        Wishing you a day filled with happiness,
+        love and all your favorite things!
+    </div>
+
+    <div class="best">
+        You are the best! 🎉
+    </div>
+
+    <button onclick="showMemories()">
+        View Memories ❤️
+    </button>
+
+</section>
+
+<!-- STEP 3 -->
+<section class="memory-section" id="step3">
+
+    <div class="step">STEP 3</div>
+
+    <div class="memory-title">
+        Enjoy Some Memories ❤️
+    </div>
+    <button onclick="goBackToWish()">
+    ← Back
+</button>
+
+    <div class="gallery">
+
+        <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop">
+            <div class="music">🎵 Playing Music...</div>
+        </div>
+
+        <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop">
+            <div class="music">🎵 Playing Music...</div>
+        </div>
+
+        <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop">
+            <div class="music">🎵 Playing Music...</div>
+        </div>
+
+        <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?q=80&w=800&auto=format&fit=crop">
+            <div class="music">🎵 Playing Music...</div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        ❤️ Thank you for being such an amazing brother and friend.
+        <br><br>
+        Love you always! ❤️
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="birthday.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function showWish(){
+
+    let name = document.getElementById("name").value;
+
+    if(name == ""){
+        alert("Please enter name");
+        return;
+    }
+
+    document.getElementById("step1").style.display = "none";
+
+    document.getElementById("step2").style.display = "flex";
+
+    document.getElementById("wishName").innerHTML =
+        "Happy Birthday " + name + " ❤️";
+}
+
+function showMemories(){
+
+    document.getElementById("step2").style.display = "none";
+
+    document.getElementById("step3").style.display = "block";
+}
+
+</script>
+function showMemories(){
+
+    document.getElementById("step2").style.display = "none";
+
+    document.getElementById("step3").style.display = "block";
+}
+function goBackToWish(){
+
+    document.getElementById("step3").style.display = "none";
+
+    document.getElementById("step2").style.display = "flex";
+}
+
+</body>
+</html>
